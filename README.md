@@ -1,6 +1,6 @@
-# Kernstra PDF Web SDK: Angular example
+# Angular PDF viewer and editor example: Kernstra PDF Web SDK
 
-View, annotate, edit and fill PDFs in an Angular app with the
+View, edit, annotate, fill in and sign PDFs in an Angular app with the
 [Kernstra PDF Web SDK](https://kernstra.com/web-sdk) (`@kernstra/pdf-web-sdk` on npm). The document is rendered and changed entirely in
 the browser; nothing you open leaves it.
 
@@ -15,7 +15,23 @@ PDF without installing anything.
 
 Built with Angular 22 (standalone components, zoneless, signals).
 
-## What it shows
+## What the PDF viewer and editor can do
+
+The viewer this example mounts in an Angular app is the SDK's default one. Every plan includes
+every tool:
+
+- **Edit PDF text**: change the text already in the document, in its embedded font; the paragraph rewraps in place
+- **Annotate PDFs**: text and area highlights, sticky notes, text boxes, freehand drawing, rectangles, ellipses, lines, arrows, polygons, stamps, images and links, with a Comments panel for replies and review status
+- **Fill in PDF forms**: including calculated fields and signature fields
+- **Sign PDFs**: an electronic signature, with a Signature tool and signature fields in forms
+- **Manage pages and protect documents**: a page manager, outline and attachments, passwords and permissions
+- **Search, print and download**: save the result flattened or still editable
+- **Client-side only**: documents are rendered, edited and saved on the user's device and are never uploaded; the SDK's only call home is a license status check, which carries no document content
+
+The [tool reference](https://kernstra.com/docs/web-sdk/guides/tool-reference) lists every tool, and each
+one can also be driven from code through a typed API.
+
+## What this example shows
 
 - Starting the SDK once, from an injectable service (`src/app/kernstra.service.ts`)
 - A Kernstra-branded landing page that takes a PDF from the file picker or a drop; the file stays in the browser
@@ -48,6 +64,28 @@ npm start
 Open http://localhost:4200 and drop a PDF on the page, or choose one: the SDK loads once you do.
 
 The Angular CLI does not read `.env` files: `npm start` and `npm run build` go through `scripts/ng.mjs`, which reads `KERNSTRA_LICENSE` from your environment or `.env.local` and passes it as `ng serve --define "KERNSTRA_LICENSE='…'"`. Running `ng serve` directly skips that step, so use the npm scripts.
+
+## How to add a PDF viewer to an Angular app
+
+The whole integration is three calls: start the SDK, open a document, build the viewer on a container.
+
+```ts
+import { Kernstra, PDFDocument, PDFViewer } from '@kernstra/pdf-web-sdk';
+
+await Kernstra.init({ license });
+const doc = await PDFDocument.fromFile(file);
+const viewer = new PDFViewer(container, doc);
+```
+
+In your own project:
+
+1. Install the SDK: `npm install @kernstra/pdf-web-sdk`.
+2. Start the SDK once. The injectable `src/app/kernstra.service.ts` calls `Kernstra.init()` with `environment.kernstraLicense`, which `scripts/ng.mjs` fills at build time with `--define`.
+3. In a standalone component, give a `div` a height and, in `afterRenderEffect` (it runs in the browser only), open the file with `PDFDocument.fromFile()` and hand it to `new PDFViewer(container, doc)`: see `src/app/document-viewer.ts`.
+4. In the effect's cleanup, call `viewer.destroy()` and `doc.close()`, so a new `file` or a destroyed component leaves no viewer behind.
+5. Load the component lazily, in a `@defer` block or a `loadComponent` route: the SDK is over the Angular CLI's default initial-bundle budget, so `ng build` fails if it lands in the main bundle.
+
+The [Angular integration guide](https://kernstra.com/docs/web-sdk/guides/integrations#s-angular) covers the same lifecycle in more detail.
 
 ## Where the SDK is wired in
 

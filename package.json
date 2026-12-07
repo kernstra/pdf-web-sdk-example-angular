@@ -1,7 +1,7 @@
 {
   "name": "pdf-web-sdk-example-angular",
-  "description": "Angular example for the Kernstra PDF Web SDK: view, annotate, edit and fill PDFs in the browser.",
-  "keywords": ["pdf", "pdf-viewer", "pdf-editor", "pdf-sdk", "pdf-annotation", "pdf-forms", "kernstra", "angular", "angular-pdf-viewer", "typescript"],
+  "description": "Angular PDF viewer and editor example. View, edit text, annotate, fill in forms and sign PDFs in the browser with the Kernstra PDF Web SDK (@kernstra/pdf-web-sdk). Built with Angular 22 (standalone, zoneless, signals) and TypeScript; documents never leave the browser.",
+  "keywords": ["pdf", "pdf-viewer", "pdf-editor", "pdf-sdk", "pdf-annotation", "pdf-forms", "pdf-signature", "pdf-document", "form-filling", "kernstra", "typescript", "example", "angular", "angular-pdf-viewer", "angular-pdf", "javascript"],
   "homepage": "https://kernstra.com/web-sdk",
   "repository": { "type": "git", "url": "git+https://github.com/kernstra/pdf-web-sdk-example-angular.git" },
   "bugs": { "url": "https://github.com/kernstra/pdf-web-sdk-example-angular/issues", "email": "support@kernstra.com" },
